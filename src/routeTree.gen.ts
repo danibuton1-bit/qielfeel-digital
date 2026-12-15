@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuatRouteImport } from './routes/buat'
+import { Route as CaraKerjaRouteImport } from './routes/cara-kerja'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RuangQf7k2m9xRouteImport } from './routes/ruang-qf-7k2m9x'
+import { Route as TemplatesRouteImport } from './routes/templates'
+import { Route as KSlugRouteImport } from './routes/k.$slug'
+import { Route as KelolaSlugRouteImport } from './routes/kelola.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuatRoute = BuatRouteImport.update({
+  id: '/buat',
+  path: '/buat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaraKerjaRoute = CaraKerjaRouteImport.update({
+  id: '/cara-kerja',
+  path: '/cara-kerja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RuangQf7k2m9xRoute = RuangQf7k2m9xRouteImport.update({
+  id: '/ruang-qf-7k2m9x',
+  path: '/ruang-qf-7k2m9x',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemplatesRoute = TemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KSlugRoute = KSlugRouteImport.update({
+  id: '/k/$slug',
+  path: '/k/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KelolaSlugRoute = KelolaSlugRouteImport.update({
+  id: '/kelola/$slug',
+  path: '/kelola/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/buat': typeof BuatRoute
+  '/cara-kerja': typeof CaraKerjaRoute
+  '/demo': typeof DemoRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/ruang-qf-7k2m9x': typeof RuangQf7k2m9xRoute
+  '/templates': typeof TemplatesRoute
+  '/k/$slug': typeof KSlugRoute
+  '/kelola/$slug': typeof KelolaSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/buat': typeof BuatRoute
+  '/cara-kerja': typeof CaraKerjaRoute
+  '/demo': typeof DemoRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/ruang-qf-7k2m9x': typeof RuangQf7k2m9xRoute
+  '/templates': typeof TemplatesRoute
+  '/k/$slug': typeof KSlugRoute
+  '/kelola/$slug': typeof KelolaSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/buat': typeof BuatRoute
+  '/cara-kerja': typeof CaraKerjaRoute
+  '/demo': typeof DemoRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/ruang-qf-7k2m9x': typeof RuangQf7k2m9xRoute
+  '/templates': typeof TemplatesRoute
+  '/k/$slug': typeof KSlugRoute
+  '/kelola/$slug': typeof KelolaSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/buat'
+    | '/cara-kerja'
+    | '/demo'
+    | '/reset-password'
+    | '/ruang-qf-7k2m9x'
+    | '/templates'
+    | '/k/$slug'
+    | '/kelola/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/buat'
+    | '/cara-kerja'
+    | '/demo'
+    | '/reset-password'
+    | '/ruang-qf-7k2m9x'
+    | '/templates'
+    | '/k/$slug'
+    | '/kelola/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/buat'
+    | '/cara-kerja'
+    | '/demo'
+    | '/reset-password'
+    | '/ruang-qf-7k2m9x'
+    | '/templates'
+    | '/k/$slug'
+    | '/kelola/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuatRoute: typeof BuatRoute
+  CaraKerjaRoute: typeof CaraKerjaRoute
+  DemoRoute: typeof DemoRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  RuangQf7k2m9xRoute: typeof RuangQf7k2m9xRoute
+  TemplatesRoute: typeof TemplatesRoute
+  KSlugRoute: typeof KSlugRoute
+  KelolaSlugRoute: typeof KelolaSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/buat': {
+      id: '/buat'
+      path: '/buat'
+      fullPath: '/buat'
+      preLoaderRoute: typeof BuatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cara-kerja': {
+      id: '/cara-kerja'
+      path: '/cara-kerja'
+      fullPath: '/cara-kerja'
+      preLoaderRoute: typeof CaraKerjaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ruang-qf-7k2m9x': {
+      id: '/ruang-qf-7k2m9x'
+      path: '/ruang-qf-7k2m9x'
+      fullPath: '/ruang-qf-7k2m9x'
+      preLoaderRoute: typeof RuangQf7k2m9xRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/templates': {
+      id: '/templates'
+      path: '/templates'
+      fullPath: '/templates'
+      preLoaderRoute: typeof TemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/k/$slug': {
+      id: '/k/$slug'
+      path: '/k/$slug'
+      fullPath: '/k/$slug'
+      preLoaderRoute: typeof KSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kelola/$slug': {
+      id: '/kelola/$slug'
+      path: '/kelola/$slug'
+      fullPath: '/kelola/$slug'
+      preLoaderRoute: typeof KelolaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuatRoute: BuatRoute,
+  CaraKerjaRoute: CaraKerjaRoute,
+  DemoRoute: DemoRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  RuangQf7k2m9xRoute: RuangQf7k2m9xRoute,
+  TemplatesRoute: TemplatesRoute,
+  KSlugRoute: KSlugRoute,
+  KelolaSlugRoute: KelolaSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

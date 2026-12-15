@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797311307774,
+      "tag": "0000_create_gifts_and_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797311481031,
+      "tag": "0001_gift_view_counter_and_admin_stats",
+      "breakpoints": true
+    }
+  ]
+}
