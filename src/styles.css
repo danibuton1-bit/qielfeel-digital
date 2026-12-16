@@ -194,7 +194,134 @@
 .anim-stem { stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow-stem 1.2s ease-out forwards; }
 .anim-wave { animation: wave 3s linear infinite; }
 
+/* Kupu-kupu realistis: tiap sayap mengepak dalam 3D */
+.rb { position: relative; display: inline-block; aspect-ratio: 128 / 108; perspective: 420px; }
+.rb > svg { position: absolute; top: 0; height: 100%; overflow: visible; }
+.rb-body { left: 0; width: 100%; }
+.rb-wing { width: 50%; animation: rb-flap-l 0.34s ease-in-out infinite alternate; }
+.rb-wing-l { left: 0; transform-origin: right center; }
+.rb-wing-r { left: 50%; transform-origin: left center; animation-name: rb-flap-r; }
+.rb-slow .rb-wing { animation-duration: 1.5s; }
+@keyframes rb-flap-l { from { transform: rotateY(-6deg); } to { transform: rotateY(72deg); } }
+@keyframes rb-flap-r { from { transform: rotateY(6deg); } to { transform: rotateY(-72deg); } }
+
+/* Buku Kupu-kupu: buku dengan lembaran yang dibalik. Ukuran isi mengikuti lebar buku (cqw). */
+.bk-book {
+  position: relative; width: min(100%, 21rem, 46dvh); aspect-ratio: 3 / 4.1; margin-inline: auto;
+  container-type: inline-size; touch-action: pan-y; outline: none; user-select: none;
+}
+.bk-base {
+  position: absolute; inset: 0; border-radius: 1.2cqw 3cqw 3cqw 1.2cqw;
+  background: color-mix(in oklab, var(--g-accent) 72%, black);
+  box-shadow: 0 6cqw 12cqw -6cqw color-mix(in oklab, var(--g-ink) 70%, transparent), 0 1cqw 2cqw color-mix(in oklab, var(--g-ink) 25%, transparent);
+  &::after {
+    content: ""; position: absolute; inset: 1.6cqw 1.2cqw 1.6cqw 3cqw; border-radius: 0.5cqw 1.6cqw 1.6cqw 0.5cqw;
+    background: repeating-linear-gradient(90deg, var(--g-paper) 0 0.5cqw, color-mix(in oklab, var(--g-ink) 22%, var(--g-paper)) 0.5cqw 0.7cqw);
+  }
+}
+.bk-clip { position: absolute; inset: 0; clip-path: inset(-30% -30% -30% 0); }
+.bk-stage { position: absolute; inset: 0; perspective: 240cqw; perspective-origin: 35% 50%; }
+.bk-leaf {
+  position: absolute; inset: 1.6cqw 2.6cqw 1.6cqw 3cqw; display: flex; flex-direction: column; overflow: hidden;
+  transform-origin: left center; backface-visibility: hidden; font-size: 4.6cqw;
+  border-radius: 0.5cqw 1.6cqw 1.6cqw 0.5cqw;
+  &::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, transparent 20%, color-mix(in oklab, var(--g-ink) 55%, transparent));
+  }
+}
+.bk-paper {
+  padding: 9cqw 8cqw 10cqw 11cqw; color: var(--g-ink);
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--g-ink) 24%, transparent), transparent 10%),
+    radial-gradient(ellipse at 65% 35%, transparent 50%, color-mix(in oklab, var(--g-soft) 40%, transparent)),
+    var(--g-paper);
+  box-shadow: 0.4cqw 0 0.8cqw color-mix(in oklab, var(--g-ink) 25%, transparent);
+}
+.bk-cover {
+  inset: 0; border-radius: 1.2cqw 3cqw 3cqw 1.2cqw; color: var(--g-paper); padding: 7cqw 7cqw 7cqw 12cqw;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, black 38%, transparent) 0 5.5cqw, color-mix(in oklab, white 30%, transparent) 5.5cqw 6cqw, transparent 6cqw 7cqw, color-mix(in oklab, black 14%, transparent) 7cqw 7.6cqw, transparent 7.6cqw),
+    linear-gradient(135deg, color-mix(in oklab, var(--g-accent) 82%, white), var(--g-accent) 45%, color-mix(in oklab, var(--g-accent) 68%, black));
+  box-shadow: inset 0 0 6cqw color-mix(in oklab, black 22%, transparent);
+}
+.bk-cover-inner {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; text-align: center;
+  padding: 2em 0.8em; border: 0.5cqw double color-mix(in oklab, var(--g-paper) 75%, transparent); border-radius: 2cqw;
+  font-size: 1.15em;
+}
+.bk-leaf.is-turned { transform: rotateY(-108deg); opacity: 0; visibility: hidden; }
+.bk-fwd { animation: bk-turn 0.95s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+.bk-back { animation: bk-turn 0.85s cubic-bezier(0.45, 0.05, 0.3, 1) reverse both; }
+.bk-fwd::after { animation: bk-shade 0.95s ease both; }
+.bk-back::after { animation: bk-shade 0.85s ease reverse both; }
+@keyframes bk-turn {
+  0% { transform: rotateY(0deg) skewY(0deg); opacity: 1; visibility: visible; }
+  45% { transform: rotateY(-52deg) skewY(-3deg); }
+  82% { opacity: 1; }
+  100% { transform: rotateY(-108deg) skewY(0deg); opacity: 0; visibility: hidden; }
+}
+@keyframes bk-shade { 0% { opacity: 0; } 55% { opacity: 0.75; } 100% { opacity: 0.9; } }
+.bk-num { position: absolute; right: 7cqw; bottom: 3.5cqw; font-size: 0.6em; opacity: 0.5; }
+.bk-tape {
+  position: absolute; z-index: 1; width: 4.2em; height: 1.3em; opacity: 0.8;
+  background: repeating-linear-gradient(135deg, var(--g-soft) 0 0.4em, color-mix(in oklab, var(--g-soft) 60%, var(--g-paper)) 0.4em 0.8em);
+  box-shadow: 0 0.1em 0.2em color-mix(in oklab, var(--g-ink) 20%, transparent);
+}
+.bk-stamp {
+  display: inline-flex; align-items: center; justify-content: center; width: 2.6em; height: 2.6em; rotate: -12deg;
+  border: 0.14em dashed var(--g-accent); border-radius: 50%; color: var(--g-accent);
+}
+.bk-photo {
+  position: relative; margin: 0; padding: 0.45em 0.45em 0.6em; color: var(--g-ink);
+  background: color-mix(in oklab, var(--g-paper) 88%, white);
+  box-shadow: 0 0.5em 1em -0.4em color-mix(in oklab, var(--g-ink) 55%, transparent), 0 0 0 1px color-mix(in oklab, var(--g-ink) 10%, transparent);
+}
+.bk-nav {
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 999px;
+  background: var(--g-paper); color: var(--g-accent); box-shadow: 0 8px 20px -12px var(--g-ink);
+  &:disabled { opacity: 0.35; }
+}
+.bk-perch { position: absolute; z-index: 40; top: -9cqw; right: -5cqw; width: 24cqw; rotate: 24deg; pointer-events: none; filter: drop-shadow(0 1.5cqw 1.5cqw color-mix(in oklab, var(--g-ink) 35%, transparent)); }
+.bk-fly { position: absolute; z-index: 50; left: 50%; top: 55%; width: 22cqw; margin: -9cqw 0 0 -11cqw; pointer-events: none; opacity: 0; }
+.bk-fly-1 { animation: bk-fly-1 3.4s ease-in-out 0.25s forwards; }
+.bk-fly-2 { animation: bk-fly-2 3.8s ease-in-out 0.45s forwards; }
+.bk-fly-3 { animation: bk-fly-3 4.2s ease-in-out 0.6s forwards; width: 16cqw; }
+@keyframes bk-fly-1 {
+  0% { opacity: 0; transform: translate(-20cqw, 0) scale(0.2) rotate(-20deg); }
+  12% { opacity: 1; }
+  45% { transform: translate(-36cqw, -55cqw) scale(0.9) rotate(-35deg); }
+  75% { opacity: 1; transform: translate(8cqw, -88cqw) scale(1) rotate(20deg); }
+  100% { opacity: 0; transform: translate(-30cqw, -150cqw) scale(0.8) rotate(-15deg); }
+}
+@keyframes bk-fly-2 {
+  0% { opacity: 0; transform: translate(-10cqw, 10cqw) scale(0.2) rotate(15deg); }
+  12% { opacity: 1; }
+  40% { transform: translate(26cqw, -30cqw) scale(0.85) rotate(40deg); }
+  72% { opacity: 1; transform: translate(-6cqw, -70cqw) scale(1) rotate(-10deg); }
+  100% { opacity: 0; transform: translate(40cqw, -140cqw) scale(0.8) rotate(30deg); }
+}
+@keyframes bk-fly-3 {
+  0% { opacity: 0; transform: translate(-25cqw, 20cqw) scale(0.2) rotate(0deg); }
+  14% { opacity: 1; }
+  50% { transform: translate(-10cqw, -20cqw) scale(0.9) rotate(-25deg); }
+  78% { opacity: 1; transform: translate(22cqw, -60cqw) scale(1) rotate(25deg); }
+  100% { opacity: 0; transform: translate(4cqw, -135cqw) scale(0.7) rotate(-5deg); }
+}
+.bk-spark {
+  position: absolute; z-index: 45; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, white 0 25%, var(--g-soft) 45%, transparent 70%);
+  animation: bk-spark 1.6s ease-out forwards;
+}
+@keyframes bk-spark {
+  0% { opacity: 0; transform: scale(0); }
+  30% { opacity: 1; transform: scale(1.6); }
+  100% { opacity: 0; transform: translateY(-22cqw) scale(0.6); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rb-wing, .bk-fwd, .bk-back, .bk-fwd::after, .bk-back::after { animation: none; }
+  .bk-fly, .bk-spark { display: none; }
   .bf-wing, .anim-twinkle, .anim-flicker, .anim-bob, .anim-hover, .anim-wave { animation: none; }
 }
 

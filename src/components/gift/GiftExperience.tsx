@@ -5,6 +5,7 @@ import { youtubeId } from "@/lib/gift-utils";
 import type { GiftContent } from "@/lib/gift-types";
 import { getTemplate, type PhotoStyle } from "@/lib/templates";
 import { cn } from "@/lib/utils";
+import { BookStory } from "./BookStory";
 import { Bouquet } from "./Bouquet";
 import { ButterflyIntro, TEMPLATE_INTROS } from "./intros";
 
@@ -27,7 +28,11 @@ const PHOTO_STYLES: Record<PhotoStyle, string> = {
 
 export function GiftExperience({ gift, embedded, onReply }: Props) {
   const template = getTemplate(gift.templateId);
-  const [scene, setScene] = useState<Scene>(gift.intro === "none" ? "story" : "intro");
+  const isBook = template.id === "buku-kupu-kupu";
+  // Buku Kupu-kupu: sampulnya sendiri adalah intro, jadi langsung ke buku.
+  const skipIntro = gift.intro === "none" || (isBook && gift.intro === "template");
+  const [current, setScene] = useState<Scene>("intro");
+  const scene: Scene = current === "intro" && skipIntro ? "story" : current;
   const Intro = gift.intro === "kupu" ? ButterflyIntro : (TEMPLATE_INTROS[template.id] ?? ButterflyIntro);
   const hint = gift.intro === "kupu" ? "Ketuk kupu-kupunya untuk melepasnya" : template.introHint;
   const recipient = gift.recipientName || "kamu";
@@ -52,7 +57,17 @@ export function GiftExperience({ gift, embedded, onReply }: Props) {
           </section>
         )}
 
-        {scene === "story" && (
+        {scene === "story" && isBook && (
+          <BookStory
+            key="book"
+            gift={gift}
+            template={template}
+            song={youtubeId(gift.songUrl) ? <SongPlayer url={gift.songUrl} /> : null}
+            onFinish={() => setScene("closing")}
+          />
+        )}
+
+        {scene === "story" && !isBook && (
           <section key="story" className="flex flex-1 flex-col gap-7">
             <header className="anim-fade-up text-center">
               <p className="text-xs font-semibold tracking-[0.3em] text-g-accent uppercase">
@@ -111,7 +126,7 @@ export function GiftExperience({ gift, embedded, onReply }: Props) {
               defaultName={gift.recipientName}
               onReply={onReply}
             />
-            <button type="button" className="text-sm underline opacity-70" onClick={() => setScene(gift.intro === "none" ? "story" : "intro")}>
+            <button type="button" className="text-sm underline opacity-70" onClick={() => setScene(skipIntro ? "story" : "intro")}>
               Putar ulang dari awal
             </button>
             {!embedded && (

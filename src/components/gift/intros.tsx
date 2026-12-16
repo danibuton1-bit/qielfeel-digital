@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Butterfly } from "@/components/Butterfly";
+import { RealButterfly } from "@/components/RealButterfly";
+import { BookCover } from "./BookStory";
 
 export type IntroProps = { onDone: () => void; preview?: boolean };
 
@@ -309,6 +311,22 @@ export function ButterflyIntro({ onDone, preview }: IntroProps) {
   );
 }
 
+export function ButterflyBookIntro({ onDone, preview }: IntroProps) {
+  return (
+    <Tap preview={preview} onClick={onDone} className={svgBtn} label="Buka buku">
+      <div className="bk-book" style={{ width: "11rem" }}>
+        <div className="bk-base" />
+        <div className="bk-leaf bk-cover">
+          <BookCover recipient="kamu" title="Buku Kupu-kupu" />
+        </div>
+        <span className="bk-perch">
+          <RealButterfly slow className="block w-full" />
+        </span>
+      </div>
+    </Tap>
+  );
+}
+
 export const TEMPLATE_INTROS: Record<string, (p: IntroProps) => React.ReactElement> = {
   "buku-kenangan": BookIntro,
   "kue-harapan": CakeIntro,
@@ -318,4 +336,5 @@ export const TEMPLATE_INTROS: Record<string, (p: IntroProps) => React.ReactEleme
   "toga-bunga": TogaIntro,
   "polaroid-sahabat": CameraIntro,
   "botol-rindu": BottleIntro,
+  "buku-kupu-kupu": ButterflyBookIntro,
 };

@@ -160,6 +160,23 @@ export const TEMPLATES: GiftTemplate[] = [
       closing: "Cepat ketemu ya. Aku kangen.",
     },
   },
+  {
+    id: "buku-kupu-kupu",
+    name: "Buku Kupu-kupu",
+    category: "Kenangan",
+    tagline: "Buku kecil yang dibalik lembar demi lembar.",
+    description: "Buku scrapbook dengan lembaran yang benar-benar dibalik, foto berselotip, dan kupu-kupu yang terbang keluar saat sampulnya dibuka.",
+    theme: "lilac",
+    photoStyle: "scrapbook",
+    introHint: "Ketuk atau usap sampulnya untuk membuka buku",
+    features: ["Lembaran bisa dibalik", "Kupu-kupu terbang keluar", "Foto berselotip"],
+    sample: {
+      title: "Momen kecil kita",
+      message:
+        "Hai kamu,\n\nAku ngumpulin momen-momen kecil kita di buku ini. Yang kelihatannya sepele, tapi diam-diam jadi bagian favoritku.\n\nKetawa gara-gara hal receh, jalan tanpa tujuan, sampai diam-diaman yang tetap nyaman. Semuanya aku simpan baik-baik.\n\nBalik pelan-pelan ya halamannya. Tiap lembar ada sedikit dari kita.",
+      closing: "Makasih udah jadi halaman terbaik di ceritaku.",
+    },
+  },
 ];
 
 export const TEMPLATE_IDS = TEMPLATES.map((t) => t.id);
